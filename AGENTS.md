@@ -15,6 +15,30 @@ Dự án có tối đa 6 vai. Mỗi phiên làm việc chỉ đóng **một** va
 
 - Chỉ sửa trong phạm vi của vai mình. Cần thay đổi ở phần khác → ghi yêu cầu vào `progress/<vai>.md` (mục "Cần vai khác") để `claude-1` điều phối.
 - Không vai nào ngoài `claude-1` được sửa `PLAN.md` hay gộp vào `main`.
+- Nội dung (`content/`) và SEO (`seo/`) do vai được giao trong bảng việc của `PLAN.md` sửa. Chỉ `claude-1` sửa `skills/`.
+
+## Skills — đọc trước khi làm
+
+**Việc nào có skill thì phải đọc hết file skill đó trước khi bắt đầu**, và làm theo các bước, mục "Kiểm tra trước khi xong" của skill. Skill mâu thuẫn với file này → theo `AGENTS.md` và báo `claude-1`.
+
+| Loại việc | Skill |
+|---|---|
+| Viết/sửa bài viết, trang danh mục, sản phẩm, landing page | `skills/viet-bai-seo.md` |
+| Tạo, chỉnh, nén, đặt tên ảnh | `skills/tao-anh.md` |
+| Viết mã theme/plugin WordPress | `skills/code-wp.md` |
+| Báo cáo SEO định kỳ, audit | `skills/bao-cao-seo.md` |
+
+Danh sách đầy đủ: `skills/README.md`.
+
+## Thư mục
+
+| Thư mục | Nội dung |
+|---|---|
+| `skills/` | Quy trình chuẩn cho từng loại việc |
+| `content/` | Nội dung website (bài viết, danh mục, sản phẩm, landing, ảnh) |
+| `seo/` | Từ khóa, số liệu, báo cáo SEO |
+| `docs/` | Tài liệu cài đặt, hook A↔B, vận hành |
+| `progress/` | Tiến độ từng vai |
 
 ## Nhánh
 
@@ -26,6 +50,7 @@ Dự án có tối đa 6 vai. Mỗi phiên làm việc chỉ đóng **một** va
 
 1. **Bắt đầu phiên**: đọc `PLAN.md` và `progress/<vai>.md` của mình; `git pull` nhánh của mình (và cập nhật từ `main` nếu cần).
 2. Chọn việc được giao cho vai mình trong bảng việc của `PLAN.md`.
+   Nếu loại việc có skill (xem mục "Skills") → đọc file skill trước khi làm.
 3. **Sau mỗi bước nhỏ**:
    1. Cập nhật `progress/<vai>.md` (đã làm gì, tiếp theo là gì, vướng mắc).
    2. `git commit` với thông điệp rõ ràng, có tiền tố vai, ví dụ `[gpt-1] Thêm header trang chủ`.
