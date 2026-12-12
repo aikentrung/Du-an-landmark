@@ -1,0 +1,40 @@
+# AGENTS.md — Quy tắc làm việc cho các tác tử
+
+Dự án có tối đa 6 vai. Mỗi phiên làm việc chỉ đóng **một** vai.
+
+## Các vai và phạm vi được sửa
+
+| Vai | Nhiệm vụ | Được sửa |
+|---|---|---|
+| `claude-1` | Quản lý: lập kế hoạch, giao việc, gộp nhánh | `PLAN.md`, `AGENTS.md`, `CLAUDE.md`, `.gitignore`, `progress/claude-1.md`; **duy nhất** được gộp (merge) vào `main` |
+| `claude-2` | Review mã và tài liệu của các vai khác | `progress/claude-2.md` (ghi nhận xét tại đây hoặc trong bình luận PR) |
+| `gpt-1` | Viết mã **phần A** (xem phân vùng trong `PLAN.md`) | Thư mục phần A, `progress/gpt-1.md` |
+| `gpt-2` | Viết mã **phần B** (xem phân vùng trong `PLAN.md`) | Thư mục phần B, `progress/gpt-2.md` |
+| `gemini-1` | Kiểm thử | `tests/`, `progress/gemini-1.md` |
+| `gemini-2` | Tài liệu | `docs/`, `progress/gemini-2.md` |
+
+- Chỉ sửa trong phạm vi của vai mình. Cần thay đổi ở phần khác → ghi yêu cầu vào `progress/<vai>.md` (mục "Cần vai khác") để `claude-1` điều phối.
+- Không vai nào ngoài `claude-1` được sửa `PLAN.md` hay gộp vào `main`.
+
+## Nhánh
+
+- Mỗi vai làm trên nhánh riêng, đặt tên `<vai>/<việc>` (ví dụ `gpt-1/trang-chu`, `gemini-1/test-form`).
+- Không commit trực tiếp lên `main`. Không force-push nhánh của vai khác.
+- Khi xong việc: đánh dấu trong `progress/<vai>.md` và bảng việc sẽ được `claude-1` cập nhật sau khi `claude-2` review.
+
+## Quy trình mỗi phiên
+
+1. **Bắt đầu phiên**: đọc `PLAN.md` và `progress/<vai>.md` của mình; `git pull` nhánh của mình (và cập nhật từ `main` nếu cần).
+2. Chọn việc được giao cho vai mình trong bảng việc của `PLAN.md`.
+3. **Sau mỗi bước nhỏ**:
+   1. Cập nhật `progress/<vai>.md` (đã làm gì, tiếp theo là gì, vướng mắc).
+   2. `git commit` với thông điệp rõ ràng, có tiền tố vai, ví dụ `[gpt-1] Thêm header trang chủ`.
+   3. `git push` lên nhánh của mình.
+4. **Kết thúc phiên**: đảm bảo progress đã phản ánh đúng trạng thái để phiên sau tiếp tục được.
+
+## Bảo mật
+
+- **Không bao giờ** đưa mật khẩu, khóa API, token, thông tin đăng nhập cơ sở dữ liệu lên git.
+- Lưu bí mật trong `.env` (đã nằm trong `.gitignore`); chỉ commit file mẫu như `.env.example` với giá trị giả.
+- Không commit `wp-config.php`, bản dump `*.sql`, `node_modules/`.
+- Lỡ commit bí mật → báo ngay cho `claude-1` trong progress và coi khóa đó là đã lộ (phải thay khóa mới).
