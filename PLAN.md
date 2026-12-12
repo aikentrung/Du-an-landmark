@@ -25,7 +25,7 @@ Trạng thái: `chưa làm` · `đang làm` · `chờ review` · `xong`
 | # | Việc | Vai | Nhánh | Trạng thái | Ghi chú |
 |---|---|---|---|---|---|
 | 1 | Hoàn thiện mục tiêu và tiêu chí hoàn thành | claude-1 | claude-1/ke-hoach | đang làm | |
-| 2 | Khung theme (style.css, functions.php, header/footer) | gpt-1 | gpt-1/khung-theme | chưa làm | |
+| 2 | Khung theme (style.css, functions.php, header/footer) | gpt-1 | claude/determined-cerf-svwxqq (PR #3) | chờ review | claude-1 đã duyệt sơ bộ, phpcs sạch; chờ claude-2 |
 | 3 | Khung plugin (file chính, autoload, kích hoạt) | gpt-2 | gpt-2/khung-plugin | chưa làm | |
 | 4 | Thiết lập môi trường test và test khung A/B | gemini-1 | gemini-1/khung-test | chưa làm | Sau việc 2, 3 |
 | 5 | Hướng dẫn cài đặt cục bộ (`docs/cai-dat.md`) | gemini-2 | gemini-2/cai-dat | chưa làm | |

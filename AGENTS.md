@@ -43,6 +43,11 @@ Danh sách đầy đủ: `skills/README.md`.
 ## Nhánh
 
 - Mỗi vai làm trên nhánh riêng, đặt tên `<vai>/<việc>` (ví dụ `gpt-1/trang-chu`, `gemini-1/test-form`).
+- **Ngoại lệ**: khi công cụ/môi trường phiên tự đặt tên nhánh (ví dụ `claude/<tên-ngẫu-nhiên>` của Claude Code) và không cho đổi, được dùng nhánh đó thay cho `<vai>/<việc>`. Khi đó bắt buộc:
+  - Mọi commit vẫn có tiền tố vai, ví dụ `[gpt-1] …`.
+  - Tiêu đề PR ghi vai và số việc, ví dụ `[gpt-1] Khung theme (việc #2)`; mô tả PR ghi tên nhánh thực tế.
+  - Ghi tên nhánh thực tế vào `progress/<vai>.md` để `claude-1` cập nhật cột "Nhánh" trong `PLAN.md`.
+  - Mỗi nhánh chỉ chứa việc của **một** vai.
 - Không commit trực tiếp lên `main`. Không force-push nhánh của vai khác.
 - Khi xong việc: đánh dấu trong `progress/<vai>.md` và bảng việc sẽ được `claude-1` cập nhật sau khi `claude-2` review.
 
